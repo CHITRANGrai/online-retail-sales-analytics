@@ -1,0 +1,7 @@
+relationship country
+	fromColumn: fact_invoices.country
+	toColumn: dim_country.country
+
+relationship month
+	fromColumn: fact_invoices.month
+	toColumn: dim_month.month

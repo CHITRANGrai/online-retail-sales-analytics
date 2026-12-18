@@ -1,0 +1,18 @@
+# Retail measures
+# Author: Chitrang
+
+Revenue = SUM ( fact_invoices[revenue] )
+Invoices = DISTINCTCOUNT ( fact_invoices[InvoiceNo] )
+Units = SUM ( fact_invoices[units] )
+Average Invoice = DIVIDE ( [Revenue], [Invoices] )
+UK Revenue = CALCULATE ( [Revenue], fact_invoices[country] = "United Kingdom" )
+UK Share = DIVIDE ( [UK Revenue], [Revenue] )
+International Revenue = [Revenue] - [UK Revenue]
+Revenue Prior Month = CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+Revenue MoM = DIVIDE ( [Revenue] - [Revenue Prior Month], [Revenue Prior Month] )
+Running Revenue = CALCULATE ( [Revenue], FILTER ( ALLSELECTED ( dim_date ), dim_date[date] <= MAX ( dim_date[date] ) ) )
+Share of Revenue = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( fact_invoices ) ) )
+Country Rank = RANKX ( ALLSELECTED ( dim_country ), [Revenue], , DESC, DENSE )
+Known Customer Revenue = CALCULATE ( [Revenue], fact_invoices[known_customer] = "known" )
+Known Customer Share = DIVIDE ( [Known Customer Revenue], [Revenue] )
+Average Units = DIVIDE ( [Units], [Invoices] )

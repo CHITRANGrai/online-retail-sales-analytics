@@ -1,0 +1,14 @@
+{
+  "name": "Chitrang Retail",
+  "dataColors": [
+    "#7A1F2B",
+    "#C2410C",
+    "#1D4E89",
+    "#0F6E56",
+    "#B45309",
+    "#5F0F40"
+  ],
+  "background": "#F8F4F4",
+  "foreground": "#2A1216",
+  "tableAccent": "#7A1F2B"
+}

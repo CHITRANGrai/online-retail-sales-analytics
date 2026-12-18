@@ -1,0 +1,31 @@
+:root { --bg:#f8f4f4; --card:#fff; --ink:#2a1216; --muted:#6e5960; --line:#eadfe2; --accent:#7a1f2b; --soft:#f8e8ea; --warn:#c2410c; --shadow:0 10px 28px rgba(122,31,43,.07); }
+[data-theme="dark"] { --bg:#161114; --card:#24191c; --ink:#f8eef0; --muted:#c3a8b0; --line:#3a2a30; --accent:#f0c7d0; --soft:#332228; --warn:#e08a62; --shadow:none; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI","Helvetica Neue",sans-serif; background:var(--bg); color:var(--ink); }
+header, main, footer { width:min(1180px, calc(100% - 32px)); margin:0 auto; }
+header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; padding:28px 0 12px; }
+h1 { margin:0; font-size:28px; letter-spacing:-.03em; }
+.sub { color:var(--muted); margin:6px 0 0; }
+nav { display:flex; gap:8px; flex-wrap:wrap; }
+nav a, button, select, input { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 12px; text-decoration:none; }
+nav a.active { background:#7a1f2b; color:#fff; border-color:#7a1f2b; }
+.filters, .kpis, .grid { display:grid; gap:12px; }
+.filters { grid-template-columns:repeat(4,1fr); margin:16px 0; }
+.kpis { grid-template-columns:repeat(4,1fr); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:var(--shadow); }
+.kpi .label { color:var(--muted); font-size:13px; }
+.kpi .value { font-size:26px; font-weight:650; margin-top:6px; }
+.kpi .delta { margin-top:6px; font-size:13px; }
+.kpi .delta.down { color:var(--warn); }
+.grid { grid-template-columns:1.15fr .85fr; margin-top:12px; }
+.chart { height:340px; }
+.chip { display:inline-block; margin:8px 0; padding:6px 10px; border-radius:999px; background:var(--soft); }
+.insights h2 { margin:0 0 10px; font-size:16px; }
+.insights p { margin:0 0 10px; line-height:1.45; color:var(--muted); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+th { cursor:pointer; color:var(--muted); }
+.loading { padding:48px 0; color:var(--muted); }
+footer { padding:28px 0 40px; color:var(--muted); }
+footer a { color:#7a1f2b; }
+@media (max-width:860px) { .filters, .kpis, .grid { grid-template-columns:1fr; } header { flex-direction:column; align-items:flex-start; } }

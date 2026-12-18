@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online retail sales · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Online retail sales</h1>
+      <p class="sub">Where a UK gift wholesaler’s revenue came from, December 2010 to 9 December 2011.</p>
+    </div>
+    <nav>
+      <a class="active" href="index.html">Executive</a>
+      <a href="drill.html">Drill-down</a>
+      <a href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading invoices…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>From<input id="from" type="date"></label>
+        <label>To<input id="to" type="date"></label>
+        <label>Month<select id="month"></select></label>
+        <label>Country<select id="country"></select></label>
+      </section>
+      <div id="chip" class="chip" hidden></div>
+      <section class="kpis" id="kpis"></section>
+      <section class="grid">
+        <div class="card"><div id="monthChart" class="chart"></div></div>
+        <div class="card"><div id="countryChart" class="chart"></div></div>
+      </section>
+      <section class="grid">
+        <div class="card"><div id="customerChart" class="chart"></div></div>
+        <div class="card insights" id="insights"></div>
+      </section>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/online-retail-sales-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

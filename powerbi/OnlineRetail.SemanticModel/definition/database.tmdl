@@ -1,0 +1,6 @@
+database
+	compatibilityLevel: 1567
+
+	model Model
+		culture: en-GB
+		defaultPowerBIDataSourceVersion: powerBI_V3

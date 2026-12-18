@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice details · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Invoice details</h1>
+      <p class="sub">Search, sort and export the filtered invoices.</p>
+    </div>
+    <nav>
+      <a href="index.html">Executive</a>
+      <a href="drill.html">Drill-down</a>
+      <a class="active" href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading invoices…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>From<input id="from" type="date"></label>
+        <label>To<input id="to" type="date"></label>
+        <label>Month<select id="month"></select></label>
+        <label>Country<select id="country"></select></label>
+        <label>Search<input id="search" type="search" placeholder="Invoice or country"></label>
+      </section>
+      <p><button id="export" type="button">Export CSV</button> <span id="count"></span></p>
+      <div class="card" style="overflow:auto">
+        <table>
+          <thead><tr>
+            <th data-key="InvoiceNo">Invoice</th><th data-key="invoice_date">Date</th><th data-key="country">Country</th>
+            <th data-key="known_customer">Customer</th><th data-key="lines">Lines</th><th data-key="units">Units</th><th data-key="revenue">Revenue</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/online-retail-sales-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

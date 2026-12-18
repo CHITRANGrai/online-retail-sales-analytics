@@ -1,0 +1,45 @@
+table fact_invoices
+
+	column InvoiceNo
+		dataType: string
+		sourceColumn: InvoiceNo
+
+	column invoice_date
+		dataType: string
+		sourceColumn: invoice_date
+
+	column month
+		dataType: string
+		sourceColumn: month
+
+	column country
+		dataType: string
+		sourceColumn: country
+
+	column known_customer
+		dataType: string
+		sourceColumn: known_customer
+
+	column lines
+		dataType: int64
+		sourceColumn: lines
+
+	column units
+		dataType: int64
+		sourceColumn: units
+
+	column revenue
+		dataType: double
+		sourceColumn: revenue
+
+	partition fact_invoices = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\online-retail-sales-analytics\\powerbi\\csv\\fact_invoices.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted
+
+	measure Revenue = SUM(fact_invoices[revenue])
+	measure Invoices = DISTINCTCOUNT(fact_invoices[InvoiceNo])

@@ -1,0 +1,33 @@
+{
+  "line_rows": 541909,
+  "sales_lines": 530104,
+  "revenue": 10666684.544,
+  "invoices": 19960,
+  "uk_share": 0.846113152289357,
+  "known_revenue_share": 0.8354430907973798,
+  "customers": 4338,
+  "repeat_customers": 2845,
+  "repeat_share": 0.6558321807284463,
+  "return_lines": 10624,
+  "return_value": -896812.49,
+  "oct_2011": 1154979.3,
+  "nov_2011": 1509496.33,
+  "dec_2011": 638792.68,
+  "by_country": {
+    "United Kingdom": 9025222.08,
+    "Netherlands": 285446.34,
+    "EIRE": 283453.96,
+    "Germany": 228867.14,
+    "France": 209715.11,
+    "Australia": 138521.31,
+    "Spain": 61577.11,
+    "Switzerland": 57089.9
+  },
+  "description_missing": 1454,
+  "customer_missing": 135080,
+  "nov_vs_oct": 0.30694665263697796,
+  "model_auc": 0.5626299063168358,
+  "model_holdout_rows": 1085,
+  "model_customers": 4338,
+  "aov": 534.403033266533
+}
