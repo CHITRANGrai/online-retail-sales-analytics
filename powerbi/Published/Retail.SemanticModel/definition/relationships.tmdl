@@ -1,0 +1,15 @@
+relationship 9b84b246-c97b-50a6-8bc0-226aa6027536
+	fromColumn: Activity.'Month'
+	toColumn: Axis1.'Month'
+
+relationship a0d0ab20-0488-5441-8169-9b4261f08253
+	fromColumn: Activity.'Market'
+	toColumn: Axis2.'Market'
+
+relationship 5c36f6e5-315f-5580-8108-c6a510eb4b09
+	fromColumn: Activity.'Customer record'
+	toColumn: Axis3.'Customer record'
+
+relationship a61d5f73-5bc5-5d69-af84-3284a37c0e9c
+	fromColumn: Activity.'Date'
+	toColumn: Axis4.'Date'

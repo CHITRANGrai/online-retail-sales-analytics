@@ -1,0 +1,109 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Gross sales' = SUM(Activity[Gross value])
+		formatString: £#,0.00
+		lineageTag: adcaa3c7-f62c-5e2b-a8fb-43f600c2c943
+
+	measure 'Invoices' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: b8a32dd0-0470-583e-8dc6-31bc2e366ddb
+
+	measure 'Average invoice' = AVERAGE(Activity[Gross value])
+		formatString: £#,0.00
+		lineageTag: ef97cdee-0773-586f-a3ef-b51432b68820
+
+	measure 'Units sold' = SUM(Activity[Items])
+		formatString: #,0
+		lineageTag: 04def661-45b2-575e-8735-16e1ad96eaa8
+
+	measure 'Units per invoice' = AVERAGE(Activity[Items])
+		formatString: #,0.00
+		lineageTag: 74a16fb0-7c35-5a85-821c-f7711b300af9
+
+	measure 'Basket median' = MEDIAN(Activity[Gross value])
+		formatString: £#,0.00
+		lineageTag: 19d879ca-9675-5200-b462-3b7950eeb7bd
+
+	measure 'Line count' = SUM(Activity[Lines])
+		formatString: #,0
+		lineageTag: 9f1d2d71-6086-58a6-854b-bca2fe24f022
+
+	measure 'Markets' = DISTINCTCOUNT(Activity[Market])
+		formatString: #,0
+		lineageTag: b5d5d825-e69b-5b9d-82a8-3219b69be15f
+
+	measure 'Revenue per unit' = DIVIDE([Gross sales], [Units sold])
+		formatString: £#,0.00
+		lineageTag: 066012dd-4c5e-5ca9-930f-0b5eb3ad4caf
+
+	measure 'Largest invoice' = MAX(Activity[Gross value])
+		formatString: £#,0.00
+		lineageTag: cce14354-1c8d-59c0-9a26-cbf30741a4fb
+
+	measure 'Selling days' = DISTINCTCOUNT(Activity[Date])
+		formatString: #,0
+		lineageTag: 7a303150-244d-51d8-9022-9a0aafd6794b
+
+	measure 'Sales per day' = DIVIDE([Gross sales], [Selling days])
+		formatString: £#,0.00
+		lineageTag: 29af4f90-3f0a-57c4-9508-b51356a85900
+
+	column 'Invoice'
+		dataType: string
+		lineageTag: 220a8b7d-d04f-58ef-981a-73f5da0ea227
+		summarizeBy: none
+		sourceColumn: Invoice
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 21e8a8cb-df95-55dc-b915-6b7ee64ddce1
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-MM-dd
+
+	column 'Month'
+		dataType: string
+		lineageTag: ed453dbc-b49e-5422-9a87-87ddf39fc015
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Market'
+		dataType: string
+		lineageTag: 660ebc95-2667-5b48-bdf4-18250364694d
+		summarizeBy: none
+		sourceColumn: Market
+
+	column 'Customer record'
+		dataType: string
+		lineageTag: 39adc59b-fe15-54b6-bc0f-4fafe8fcc182
+		summarizeBy: none
+		sourceColumn: Customer record
+
+	column 'Items'
+		dataType: int64
+		lineageTag: 94a6b2ed-49e8-5305-9513-4d033b5e58d2
+		summarizeBy: none
+		sourceColumn: Items
+
+	column 'Lines'
+		dataType: int64
+		lineageTag: 0f3d7bfe-74a0-5c63-abba-2ebed5308aca
+		summarizeBy: none
+		sourceColumn: Lines
+
+	column 'Gross value'
+		dataType: double
+		lineageTag: d28e4a9c-86cb-5edc-b3db-2a93e3d3f7f5
+		summarizeBy: none
+		sourceColumn: Gross value
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\online-retail-sales-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Invoice", type text}, {"Date", type date}, {"Month", type text}, {"Market", type text}, {"Customer record", type text}, {"Items", Int64.Type}, {"Lines", Int64.Type}, {"Gross value", type number}}, "en-US")
+			in
+				Typed

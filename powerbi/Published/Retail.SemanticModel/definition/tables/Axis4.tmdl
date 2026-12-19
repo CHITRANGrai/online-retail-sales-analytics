@@ -1,0 +1,19 @@
+table 'Axis4'
+	lineageTag: aa031c91-3d1a-5792-afbf-b67ef31d25f8
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 79a24ad1-3fda-5750-bb01-c1c76a3a9e0c
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-MM-dd
+
+	partition 'Axis4' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\online-retail-sales-analytics\powerbi\Published\csv\Axis4.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}}, "en-US")
+			in
+				Typed

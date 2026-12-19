@@ -1,0 +1,87 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Gross sales], \"m1\", [Invoices], \"m2\", [Average invoice], \"m3\", [Units sold], \"m4\", [Units per invoice], \"m5\", [Basket median], \"m6\", [Line count], \"m7\", [Markets], \"m8\", [Revenue per unit], \"m9\", [Largest invoice], \"m10\", [Selling days], \"m11\", [Sales per day]))",
+    "expected": [
+      10666684.544,
+      19960.0,
+      534.403033266533,
+      5588376.0,
+      279.97875751503005,
+      303.83500000000004,
+      530104.0,
+      38.0,
+      1.9087270691879,
+      168469.6,
+      305.0,
+      34972.73620983607
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Gross sales], \"m1\", [Invoices], \"m2\", [Average invoice], \"m3\", [Units sold], \"m4\", [Units per invoice], \"m5\", [Basket median], \"m6\", [Line count], \"m7\", [Markets], \"m8\", [Revenue per unit], \"m9\", [Largest invoice], \"m10\", [Selling days], \"m11\", [Sales per day]), Axis1[Month] = \"2011-11\")",
+    "expected": [
+      1509496.33,
+      2769.0,
+      545.1413253882268,
+      754507.0,
+      272.4835680751174,
+      300.6,
+      83369.0,
+      23.0,
+      2.0006392651095353,
+      52940.94,
+      26.0,
+      58057.55115384616
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Gross sales], \"m1\", [Invoices], \"m2\", [Average invoice], \"m3\", [Units sold], \"m4\", [Units per invoice], \"m5\", [Basket median], \"m6\", [Line count], \"m7\", [Markets], \"m8\", [Revenue per unit], \"m9\", [Largest invoice], \"m10\", [Selling days], \"m11\", [Sales per day]), Axis2[Market] = \"United Kingdom\")",
+    "expected": [
+      9025222.083999999,
+      18019.0,
+      500.87252810921797,
+      4662390.0,
+      258.74854320439533,
+      300.5,
+      485123.0,
+      1.0,
+      1.9357501375903772,
+      168469.6,
+      305.0,
+      29590.89207868852
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Gross sales], \"m1\", [Invoices], \"m2\", [Average invoice], \"m3\", [Units sold], \"m4\", [Units per invoice], \"m5\", [Basket median], \"m6\", [Line count], \"m7\", [Markets], \"m8\", [Revenue per unit], \"m9\", [Largest invoice], \"m10\", [Selling days], \"m11\", [Sales per day]), Axis3[Customer record] = \"known\")",
+    "expected": [
+      8911407.904000001,
+      18532.0,
+      480.86595639974104,
+      5167812.0,
+      278.8588387653788,
+      303.04,
+      397884.0,
+      37.0,
+      1.7244063646278156,
+      168469.6,
+      305.0,
+      29217.73083278689
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Gross sales], \"m1\", [Invoices], \"m2\", [Average invoice], \"m3\", [Units sold], \"m4\", [Units per invoice], \"m5\", [Basket median], \"m6\", [Line count], \"m7\", [Markets], \"m8\", [Revenue per unit], \"m9\", [Largest invoice], \"m10\", [Selling days], \"m11\", [Sales per day]), Axis4[Date] = DATE(2010,12,2))",
+    "expected": [
+      47748.38,
+      142.0,
+      336.25619718309855,
+      31329.0,
+      220.6267605633803,
+      232.86,
+      2063.0,
+      3.0,
+      1.5240952472150402,
+      4076.48,
+      1.0,
+      47748.38
+    ]
+  }
+]
